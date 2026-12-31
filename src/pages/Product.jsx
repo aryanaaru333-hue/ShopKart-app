@@ -7,6 +7,8 @@ import Beauty from "../assets/beuty_care.png";
 import Sports from "../assets/sports_&_fitness.png";
 import Stationery from "../assets/book_&stationary.png";
 
+const PRODUCTS_PER_PAGE = 6;
+
 const products = [
   {
     id: 1,
@@ -95,6 +97,8 @@ const Product = ({ onAddToCart }) => {
   const [selectedCategories, setSelectedCategories] = useState([]);
   const [selectedRatings, setSelectedRatings] = useState([]);
   const [selectedAvailability, setSelectedAvailability] = useState([]);
+  const [sortOption, setSortOption] = useState("featured");
+  const [currentPage, setCurrentPage] = useState(1);
 
   const toggleSelection = (value, setter) => {
     setter((current) =>
@@ -102,6 +106,7 @@ const Product = ({ onAddToCart }) => {
         ? current.filter((item) => item !== value)
         : [...current, value]
     );
+    setCurrentPage(1);
   };
 
   const clearFilters = () => {
@@ -109,6 +114,57 @@ const Product = ({ onAddToCart }) => {
     setSelectedCategories([]);
     setSelectedRatings([]);
     setSelectedAvailability([]);
+    setCurrentPage(1);
+  };
+
+  const filteredProducts = [...products].filter((product) => {
+    const matchesCategory =
+      selectedCategories.length === 0 ||
+      selectedCategories.includes(product.category);
+    const matchesPrice = price >= 20000 || product.price <= price;
+    const matchesRating =
+      selectedRatings.length === 0 ||
+      selectedRatings.some((rating) => product.rating >= Number(rating));
+    const matchesAvailability =
+      selectedAvailability.length === 0 ||
+      selectedAvailability.includes("In Stock");
+
+    return (
+      matchesCategory &&
+      matchesPrice &&
+      matchesRating &&
+      matchesAvailability
+    );
+  });
+
+  const sortedProducts = [...filteredProducts];
+  if (sortOption === "price-asc") {
+    sortedProducts.sort((first, second) => first.price - second.price);
+  } else if (sortOption === "price-desc") {
+    sortedProducts.sort((first, second) => second.price - first.price);
+  } else if (sortOption === "rating-desc") {
+    sortedProducts.sort(
+      (first, second) =>
+        second.rating - first.rating || second.reviews - first.reviews
+    );
+  }
+
+  const totalPages = Math.ceil(sortedProducts.length / PRODUCTS_PER_PAGE);
+  const firstProductIndex = (currentPage - 1) * PRODUCTS_PER_PAGE;
+  const currentPageProducts = sortedProducts.slice(
+    firstProductIndex,
+    firstProductIndex + PRODUCTS_PER_PAGE
+  );
+  const firstVisibleProduct =
+    sortedProducts.length === 0 ? 0 : firstProductIndex + 1;
+  const lastVisibleProduct = Math.min(
+    firstProductIndex + PRODUCTS_PER_PAGE,
+    sortedProducts.length
+  );
+
+  const handleSortChange = (event) => {
+    setSortOption(event.target.value);
+    setCurrentPage(1);
   };
 
   return (
@@ -157,7 +213,10 @@ const Product = ({ onAddToCart }) => {
                 min="199"
                 max="20000"
                 value={price}
-                onChange={(event) => setPrice(Number(event.target.value))}
+                onChange={(event) => {
+                  setPrice(Number(event.target.value));
+                  setCurrentPage(1);
+                }}
               />
               <div className="price-range">
                 <span>₹199</span>
@@ -202,12 +261,27 @@ const Product = ({ onAddToCart }) => {
 
           <div className="products-area">
             <div className="products-header">
-              <p>Showing all products</p>
-              <span>{products.length} products</span>
+              <div className="products-results">
+                <p>
+                  Showing {firstVisibleProduct}–{lastVisibleProduct} of{" "}
+                  {sortedProducts.length} products
+                </p>
+                <span>{sortedProducts.length} products</span>
+              </div>
+              <label className="sort-control">
+                <span>Sort by</span>
+                <select value={sortOption} onChange={handleSortChange}>
+                  <option value="featured">Featured</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                  <option value="rating-desc">Top Rated</option>
+                </select>
+              </label>
             </div>
 
-            <div className="products-grid">
-              {products.map((product) => (
+            {currentPageProducts.length > 0 ? (
+              <div className="products-grid">
+                {currentPageProducts.map((product) => (
                 <article className="product-card" key={product.id}>
                   <div className="product-image">
                     <span className="discount-badge">
@@ -250,8 +324,52 @@ const Product = ({ onAddToCart }) => {
                     </button>
                   </div>
                 </article>
-              ))}
-            </div>
+                ))}
+              </div>
+            ) : (
+              <div className="products-empty-state">
+                <h2>No products found</h2>
+                <p>Try changing your filters to see more products.</p>
+                <button type="button" onClick={clearFilters}>
+                  Clear filters
+                </button>
+              </div>
+            )}
+
+            {totalPages > 1 && (
+              <nav className="products-pagination" aria-label="Product pages">
+                <button
+                  className="pagination-button pagination-direction"
+                  type="button"
+                  onClick={() => setCurrentPage((page) => page - 1)}
+                  disabled={currentPage === 1}
+                >
+                  Previous
+                </button>
+                {Array.from({ length: totalPages }, (_, index) => index + 1).map(
+                  (page) => (
+                    <button
+                      className={`pagination-button${currentPage === page ? " active" : ""}`}
+                      type="button"
+                      key={page}
+                      aria-label={`Go to page ${page}`}
+                      aria-current={currentPage === page ? "page" : undefined}
+                      onClick={() => setCurrentPage(page)}
+                    >
+                      {page}
+                    </button>
+                  )
+                )}
+                <button
+                  className="pagination-button pagination-direction"
+                  type="button"
+                  onClick={() => setCurrentPage((page) => page + 1)}
+                  disabled={currentPage === totalPages}
+                >
+                  Next
+                </button>
+              </nav>
+            )}
           </div>
         </section>
       </main>

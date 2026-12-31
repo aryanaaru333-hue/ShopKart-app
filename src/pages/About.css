@@ -1,0 +1,261 @@
+.about-page {
+  color: #172b4d;
+}
+
+.about-hero {
+  display: flex;
+  min-height: 430px;
+  align-items: center;
+  padding: 64px max(7vw, calc((100vw - 1180px) / 2));
+  background:
+    linear-gradient(90deg, rgba(2, 24, 39, 0.96) 0%, rgba(2, 24, 39, 0.86) 43%, rgba(2, 24, 39, 0.2) 100%),
+    url("../assets/Hero.jpeg") center / cover no-repeat;
+}
+
+.about-hero-content {
+  width: min(100%, 560px);
+  color: #fff;
+}
+
+.about-eyebrow {
+  margin: 0 0 12px;
+  color: #07847f;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.about-hero .about-eyebrow {
+  color: #4de0d4;
+}
+
+.about-hero h1 {
+  max-width: 520px;
+  margin: 0;
+  font-size: clamp(38px, 5vw, 58px);
+  font-weight: 800;
+  line-height: 1.08;
+}
+
+.about-hero-description {
+  max-width: 490px;
+  margin: 18px 0 26px;
+  color: #d3e2e8;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.about-hero-button {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 19px;
+  border-radius: 8px;
+  background: #0ab3a6;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.about-hero-button:hover {
+  transform: translateY(-2px);
+  background: #078d84;
+  color: #fff;
+}
+
+.about-story {
+  display: grid;
+  width: min(1080px, calc(100% - 48px));
+  grid-template-columns: 90px minmax(0, 1fr);
+  align-items: start;
+  gap: 28px;
+  margin: 0 auto;
+  padding: 88px 0;
+  border-bottom: 1px solid #e8efee;
+}
+
+.about-story-mark {
+  display: grid;
+  width: 76px;
+  height: 76px;
+  place-items: center;
+  border-radius: 22px;
+  background: #e8f7f5;
+  color: #07847f;
+  font-size: 31px;
+}
+
+.about-story-copy {
+  max-width: 770px;
+}
+
+.about-story-copy h2,
+.about-section-heading h2 {
+  margin: 0;
+  color: #102a43;
+  font-size: clamp(27px, 3.5vw, 38px);
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.about-story-copy > p:last-child {
+  max-width: 740px;
+  margin: 16px 0 0;
+  color: #667085;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.about-promises,
+.about-brands {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 76px 0;
+}
+
+.about-section-heading {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.about-section-heading > p:last-child {
+  margin: 12px 0 0;
+  color: #667085;
+  font-size: 14px;
+}
+
+.about-promise-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.about-promise-card {
+  padding: 26px 24px;
+  border: 1px solid #e6eceb;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(16, 42, 67, 0.04);
+}
+
+.about-promise-icon {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 17px;
+  place-items: center;
+  border-radius: 13px;
+  background: #e8f7f5;
+  color: #07847f;
+  font-size: 20px;
+}
+
+.about-promise-card h3 {
+  margin: 0 0 9px;
+  color: #172b4d;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.about-promise-card p {
+  margin: 0;
+  color: #667085;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.about-brands {
+  padding-top: 20px;
+  padding-bottom: 88px;
+}
+
+.about-brand-list {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.about-brand-name {
+  display: grid;
+  min-height: 72px;
+  place-items: center;
+  padding: 12px;
+  border: 1px solid #e6eceb;
+  border-radius: 10px;
+  background: #f9fbfb;
+  color: #344054;
+  font-size: 15px;
+  font-weight: 750;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .about-hero {
+    min-height: 390px;
+    padding: 54px 28px;
+    background-position: 61% center;
+  }
+
+  .about-story {
+    grid-template-columns: 60px minmax(0, 1fr);
+    gap: 18px;
+    padding: 62px 0;
+  }
+
+  .about-story-mark {
+    width: 58px;
+    height: 58px;
+    border-radius: 17px;
+    font-size: 24px;
+  }
+
+  .about-promises,
+  .about-brands {
+    padding: 58px 0;
+  }
+
+  .about-promise-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-promise-card {
+    padding: 22px;
+  }
+
+  .about-brand-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .about-hero {
+    min-height: 360px;
+    padding: 42px 22px;
+    background-image:
+      linear-gradient(90deg, rgba(2, 24, 39, 0.96), rgba(2, 24, 39, 0.72)),
+      url("../assets/Hero.jpeg");
+  }
+
+  .about-hero-description {
+    font-size: 14px;
+  }
+
+  .about-story,
+  .about-promises,
+  .about-brands {
+    width: calc(100% - 36px);
+  }
+
+  .about-story {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 48px 0;
+  }
+
+  .about-brand-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
